@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Personal Diary</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fce4ec;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ad1457;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        button {
+            background: #ad1457;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .entry {
+            background: #fce4ec;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .delete {
+            background: #d32f2f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Personal Diary</h1>
+
+    <h3>Write Your Entry</h3>
+
+    <input type="text" id="title" placeholder="Enter Diary Title">
+
+    <textarea id="content" placeholder="Write your thoughts..."></textarea>
+
+    <button onclick="addEntry()">Save Entry</button>
+
+    <h3>My Diary Entries</h3>
+
+    <div id="entries"></div>
+
+</div>
+
+<script>
+
+let diary = JSON.parse(localStorage.getItem("diary")) || [];
+
+function displayEntries() {
+
+    let output = "";
+
+    diary.forEach((entry, index) => {
+
+        output += `
+        <div class="entry">
+            <h3>${entry.title}</h3>
+            <p>${entry.content}</p>
+            <small>${entry.date}</small><br><br>
+            <button class="delete" onclick="deleteEntry(${index})">
+                Delete
+            </button>
+        </div>`;
+    });
+
+    document.getElementById("entries").innerHTML = output;
+}
+
+function addEntry() {
+
+    let title = document.getElementById("title").value.trim();
+    let content = document.getElementById("content").value.trim();
+
+    if (title === "" || content === "") {
+        alert("Please enter title and content!");
+        return;
+    }
+
+    diary.push({
+        title: title,
+        content: content,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("diary", JSON.stringify(diary));
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    displayEntries();
+}
+
+function deleteEntry(index) {
+
+    diary.splice(index, 1);
+
+    localStorage.setItem("diary", JSON.stringify(diary));
+
+    displayEntries();
+}
+
+displayEntries();
+
+</script>
+
+</body>
+</html>
